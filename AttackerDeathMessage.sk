@@ -1,0 +1,69 @@
+on load:
+	set {deathMSG::1} to "was cratered by"
+	set {deathMSG::2} to "was pulped by"
+	set {deathMSG::3} to "got shattered by"
+	set {deathMSG::4} to "had their bones crushed by"
+	set {deathMSG::5} to "was turned to powder by"
+	set {deathMSG::6} to "was flattened by"
+	set {deathMSG::7} to "felt the full weight of"
+	set {deathMSG::8} to "was slammed into the ground by"
+	set {deathMSG::9} to "was crushed like a melon by"
+	set {deathMSG::10} to "got folded by"
+
+	set {deathMSG::11} to "had their armor snapped by"
+	set {deathMSG::12} to "got sent flying by"
+	set {deathMSG::13} to "was broken apart by"
+	set {deathMSG::14} to "felt a mighty blow from"
+	set {deathMSG::15} to "could not withstand the strike from"
+	set {deathMSG::16} to "was smashed into dust by"
+	set {deathMSG::17} to "met the crushing end delivered by"
+	set {deathMSG::18} to "could not escape the heavy swing from"
+	set {deathMSG::19} to "was smashed through the battlefield by"
+	set {deathMSG::20} to "got crushed under the force of"
+
+	set {deathMSG::21} to "was shattered on impact by"
+	set {deathMSG::22} to "felt their ribs give out to"
+	set {deathMSG::23} to "took a brutal hit from"
+	set {deathMSG::24} to "was ended by a crushing blow from"
+	set {deathMSG::25} to "was reduced to rubble by"
+	set {deathMSG::26} to "could not survive the earth shaking smash from"
+	set {deathMSG::27} to "was caved in by"
+	set {deathMSG::28} to "lost the mace duel to"
+	set {deathMSG::29} to "was hammered out of existence by"
+	set {deathMSG::30} to "was cracked open by"
+
+	set {deathMSG::31} to "was smashed with unstoppable force by"
+	set {deathMSG::32} to "was rolled across the floor by"
+	set {deathMSG::33} to "took a full mace swing from"
+	set {deathMSG::34} to "fell victim to a crushing strike from"
+	set {deathMSG::35} to "was obliterated by the weight of"
+	set {deathMSG::36} to "was smashed clean off the map by"
+	set {deathMSG::37} to "met their doom through a mighty smash from"
+	set {deathMSG::38} to "was shattered beyond recognition by"
+	set {deathMSG::39} to "was sent to the sky by a crushing blow from"
+	set {deathMSG::40} to "was ended by brute mace power from"
+	set {deathMSG::41} to "didnt like cats and was brutally obliterated (as it should be)"
+
+
+
+on death of player:
+	set death message to deathMSG(victim, attacker)
+
+
+
+# THIS IS THE SMALLFONT, ROMOVE ANYTHING BELOW THIS POINT IF YOU DONT WANT IT
+function deathMSG(v: player, a: player):: string:
+	set {_using} to {_a}'s tool's name
+	if {_using} is not set:
+		set {_using} to {_a}'s tool
+		
+	if {_a} is set:
+		set {_kill} to miniFont("&7&l[&c&lKILL&7&l]")
+		set {_v} to "&c%{_v}%"
+		set {_death} to miniFont("%{deathMSG::%random integer between 1 and 41%}%")
+		set {_a} to "&c%{_a}%"
+		set {_using} to miniFont("&7using %{_using}%")
+		set {_msg} to "%{_kill}% %{_v}% &7%{_death}% %{_a}% %{_using}%"
+	else:
+		set {_msg} to miniFont("&7&l[&c&lDEATH&7&l] &c%{_v}% &7died mysteriously")
+	return {_msg}
