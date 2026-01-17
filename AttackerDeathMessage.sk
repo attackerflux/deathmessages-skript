@@ -51,12 +51,13 @@ on death of player:
 
 
 
-# THIS IS THE SMALLFONT, ROMOVE ANYTHING BELOW THIS POINT IF YOU DONT WANT IT
+
 function deathMSG(v: player, a: player):: string:
 	set {_using} to {_a}'s tool's name
 	if {_using} is not set:
 		set {_using} to {_a}'s tool
-		
+
+# THIS IS THE SMALLFONT, ROMOVE ANYTHING BELOW THIS POINT IF YOU DONT WANT IT
 	if {_a} is set:
 		set {_kill} to miniFont("&7&l[&c&lKILL&7&l]")
 		set {_v} to "&c%{_v}%"
